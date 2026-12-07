@@ -1,10 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
-
-const values = [
-  { title: "Full-Stack", detail: "Development" },
-  { title: "Modern Web", detail: "Applications" },
-  { title: "Clean Code", detail: "& UX" },
-];
+import ExpertiseGrid from "./ExpertiseGrid";
 
 export default function About() {
   return (
@@ -18,18 +13,10 @@ export default function About() {
             <span className="gradient-text">Real Digital Experiences</span>
           </>
         }
-        description="I build scalable, intuitive digital products with thoughtful design and reliable engineering. My focus is on performance, usability, and transforming real-world challenges into solutions."
+        description="I'm Abir Hossan, a Full-Stack Developer working across frontend and backend development. I build practical features such as search filters, booking systems, dashboards, and REST APIs. I enjoy turning complex requirements into intuitive user experiences while keeping the underlying code clean, efficient, and maintainable."
       />
 
-      <div className="value-grid">
-        {values.map((value, index) => (
-          <article className="value-card" key={value.title}>
-            <span className="value-index">0{index + 1}</span>
-            <h3>{value.title}</h3>
-            <p>{value.detail}</p>
-          </article>
-        ))}
-      </div>
+      <ExpertiseGrid />
     </section>
   );
 }

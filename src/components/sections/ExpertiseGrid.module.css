@@ -1,0 +1,161 @@
+@reference "tailwindcss";
+
+.grid {
+  @apply grid gap-4;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card {
+  @apply flex min-w-0 flex-col;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(168 85 247 / 0.11), transparent 60%),
+    rgb(21 16 47 / 0.75);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgb(4 3 16 / 0.2);
+}
+
+.featured {
+  gap: clamp(20px, 3vw, 34px);
+  padding: clamp(23px, 4.1vw, 46px);
+  background:
+    radial-gradient(ellipse at 6% 0%, rgb(168 85 247 / 0.18), transparent 66%),
+    rgb(21 16 47 / 0.88);
+}
+
+.cardHeader,
+.cardFooter {
+  @apply flex items-center justify-between gap-3;
+}
+
+.featured .cardHeader {
+  @apply flex-col items-start;
+  gap: clamp(14px, 2.2vw, 25px);
+}
+
+.category,
+.cardFooter {
+  margin: 0;
+  color: #d2b6fa;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.105em;
+  line-height: 1.5;
+}
+
+.icon,
+.arrow {
+  @apply shrink-0;
+  color: #dabfff;
+}
+
+.featured .icon {
+  width: clamp(36px, 4.5vw, 54px);
+  height: auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.featured .title {
+  max-width: 16ch;
+  font-size: clamp(1.9rem, 3.7vw, 3.25rem);
+  letter-spacing: -0.055em;
+}
+
+.description {
+  max-width: 47ch;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.featured .description {
+  font-size: 0.9375rem;
+}
+
+.badges {
+  @apply flex flex-wrap gap-2;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgb(11 9 32 / 0.45);
+  color: #e6d9f6;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  }
+
+  .featured {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: rgb(185 151 255 / 0.40);
+    box-shadow: 0 14px 38px rgb(125 65 201 / 0.18);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  }
+
+  .icon,
+  .arrow {
+    transition: transform 300ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .icon {
+    transform: scale(1.06);
+  }
+
+  .featured:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}

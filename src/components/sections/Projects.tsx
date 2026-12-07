@@ -1,9 +1,116 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
-import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { ArrowRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import type { ReactNode } from "react";
+import ProjectsEffects from "@/components/projects/ProjectsEffects";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { featuredProject, secondaryProjects, type Project } from "@/data/projects";
+import { site } from "@/data/site";
+import styles from "./Projects.module.css";
+
+function TechnologyList({ technologies }: { technologies: readonly string[] }) {
+  return (
+    <ul className={styles.technologies} role="list" aria-label="Technologies">
+      {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+    </ul>
+  );
+}
+
+function ExternalProjectLink({
+  href, children, primary = false, source = false,
+}: {
+  href: string;
+  children: ReactNode;
+  primary?: boolean;
+  source?: boolean;
+}) {
+  const Icon = source ? Github : ExternalLink;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={primary ? styles.primaryLink : styles.projectLink}
+    >
+      {children} <Icon size={14} aria-hidden="true" />
+    </a>
+  );
+}
+
+function SalonBookSources() {
+  return (
+    <>
+      <ExternalProjectLink href={featuredProject.frontendUrl} source>Frontend source</ExternalProjectLink>
+      <ExternalProjectLink href={featuredProject.backendUrl} source>Backend source</ExternalProjectLink>
+    </>
+  );
+}
+
+function CaseStudyLink({ id, title }: { id: string; title: string }) {
+  return (
+    <Link href={`/projects/${id}`} className={styles.projectLink} aria-label={`View ${title} case study`}>
+      Case Study <ArrowUpRight size={14} aria-hidden="true" />
+    </Link>
+  );
+}
+
+function FeaturedCard() {
+  const { id, title, category, description, technologies, liveUrl, highlights, screenshots } = featuredProject;
+
+  return (
+    <article className={`${styles.card} ${styles.featured}`} id={`project-${id}`} aria-labelledby={`${id}-title`} data-project-card>
+      <div className={styles.featureMedia}>
+        <div className={styles.primaryImage}>
+          <Image src={screenshots.home.src} alt={screenshots.home.alt} fill sizes="(max-width: 1023px) 100vw, 670px" />
+        </div>
+        <div className={styles.inset}>
+          <div className={styles.insetImage}>
+            <Image src={screenshots.catalogue.src} alt={screenshots.catalogue.alt} fill sizes="(max-width: 679px) 120px, 230px" />
+          </div>
+          <span>Service catalogue</span>
+        </div>
+      </div>
+      <div className={styles.featureBody}>
+        <p className={styles.category}>{category}</p>
+        <h3 className={styles.featureTitle} id={`${id}-title`}>{title}</h3>
+        <p className={styles.featureDescription}>{description}</p>
+        <ul className={styles.highlights} role="list" aria-label="SalonBook highlights">
+          {highlights.map(({ title: highlight }) => <li key={highlight}>{highlight}</li>)}
+        </ul>
+        <TechnologyList technologies={technologies} />
+        <div className={styles.actions}>
+          <CaseStudyLink id={id} title={title} />
+          <ExternalProjectLink href={liveUrl} primary>Live demo</ExternalProjectLink>
+          <SalonBookSources />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SecondaryCard({ project }: { project: Project }) {
+  const headingId = `${project.id}-title`;
+
+  return (
+    <article className={`${styles.card} ${styles.secondary}`} id={`project-${project.id}`} aria-labelledby={headingId} data-project-card>
+      <div className={styles.secondaryImage}>
+        <Image src={project.image} alt={`${project.title} application screenshot`} fill sizes="(max-width: 679px) 100vw, (max-width: 1023px) 50vw, 420px" />
+      </div>
+      <div className={styles.secondaryBody}>
+        <p className={styles.category}>{project.category}</p>
+        <h3 className={styles.secondaryTitle} id={headingId}>{project.title}</h3>
+        <p>{project.description}</p>
+        <p>{project.highlights}</p>
+        <TechnologyList technologies={project.technologies} />
+        <div className={styles.actions}>
+          <CaseStudyLink id={project.id} title={project.title} />
+          <ExternalProjectLink href={project.liveUrl}>Live demo</ExternalProjectLink>
+          <ExternalProjectLink href={project.githubUrl} source>Source code</ExternalProjectLink>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
@@ -13,62 +120,17 @@ export default function Projects() {
         title="Featured Projects"
         description="Three web applications with live demos and source code."
       />
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <article className="project-card" id={`project-${project.id}`} key={project.id}>
-            <div className="project-preview">
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={`${project.title} application screenshot`}
-                  fill
-                  sizes="(max-width: 560px) 100vw, (max-width: 1050px) 50vw, 365px"
-                  className="project-real-shot"
-                />
-              ) : (
-                <div className="project-image-placeholder" aria-hidden="true">
-                  {project.title}
-                </div>
-              )}
-
-            </div>
-            <div className="project-content">
-              <p className="project-category">{project.category}</p>
-              <h3>{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-              <p className="project-highlights">{project.highlights}</p>
-              <div className="tech-list">
-                {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-              </div>
-              <div className="project-actions">
-                <Link href={`/projects/${project.id}`} aria-label={`View ${project.title} case study`}>Case study <ArrowUpRight size={14} /></Link>
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    Live demo <ExternalLink size={15} />
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                    <Github size={15} /> Source code <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div className="projects-view-more-wrap">
-        <a
-          className="projects-view-more"
-          href={site.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View more projects on GitHub"
-        >
-          View More Projects <ArrowUpRight size={16} />
+      <ProjectsEffects className={styles.grid}>
+        <FeaturedCard />
+        <div className={styles.secondaryGrid}>
+          {secondaryProjects.map((project) => <SecondaryCard key={project.id} project={project} />)}
+        </div>
+      </ProjectsEffects>
+      <div className={styles.more}>
+        <a className={styles.projectLink} href={site.github} target="_blank" rel="noopener noreferrer">
+          View more projects on GitHub <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>
     </section>
   );
 }
-

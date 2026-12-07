@@ -1,0 +1,180 @@
+.header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  padding-block-start: 10px;
+}
+
+.bar {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  width: min(1320px, 100% - 48px);
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 4px clamp(12px, 2.1vw, 30px);
+  border: 1px solid #bf82ff9e;
+  border-radius: 22px;
+  background: linear-gradient(116deg, #1c0d35f7, #100a21f7 51%, #170c2cf7);
+  box-shadow: 0 6px 26px #0703109e, 0 0 16px #922ce83c, inset 0 0 16px #9745e32c;
+}
+
+.lighting {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lighting::before,
+.lighting::after {
+  position: absolute;
+  width: 28%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d598ff 55%, transparent);
+  box-shadow: 0 0 13px #ad4fff;
+  mask-image: linear-gradient(90deg, transparent, black, transparent);
+  content: "";
+}
+
+.lighting::before { top: 0; left: 16%; }
+.lighting::after { bottom: 0; right: 4%; }
+
+.wave {
+  position: absolute;
+  inset: 0 auto 0 9%;
+  width: 56%;
+  height: 100%;
+  opacity: 0.77;
+}
+
+.brand {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.brand img {
+  display: block;
+  width: clamp(108px, 12vw, 152px);
+  max-width: 100%;
+  height: auto;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 1vw, 15px);
+}
+
+.navigation a,
+.resume,
+.toggle {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 0.91rem;
+  font-weight: 650;
+  line-height: 1.15;
+  color: #f3ebff;
+}
+
+.navigation a {
+  padding: 0 clamp(9px, 1.16vw, 16px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 180ms, border-color 180ms, color 180ms;
+}
+
+.navigation a:hover,
+.resume:hover,
+.toggle:hover { background-color: #b05fff2c; }
+
+.navigation a[aria-current] {
+  border-color: #b770fc62;
+  background: linear-gradient(145deg, #582095, #381866);
+  box-shadow: inset 0 1px #d28df533, 0 3px 13px #a647f132;
+  color: #fff;
+}
+
+.navigation a[aria-current]::after {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #52e2f7;
+  box-shadow: 0 0 9px #50d8ffbc;
+  content: "";
+}
+
+.actions { display: flex; justify-self: end; align-items: center; gap: 8px; }
+
+.resume,
+.toggle {
+  padding: 0 13px;
+  border: 1px solid #c66dffad;
+  border-radius: 12px;
+  background-color: #3e167567;
+  box-shadow: 0 0 12px #ab42ff46, inset 0 0 10px #a341f32b;
+  transition: background-color 180ms, border-color 180ms;
+}
+
+.toggle { display: none; width: 44px; padding: 0; cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave { animation: wave-drift 4.6s ease-in-out both; }
+}
+
+@keyframes wave-drift {
+  0% { transform: translateX(-5%) scaleY(0.94); opacity: 0.57; }
+  55% { transform: translateX(3%) scaleY(1.04); opacity: 0.91; }
+  100% { transform: translateX(0) scaleY(1); opacity: 0.77; }
+}
+
+@media (max-width: 800px) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: calc(100% - 32px);
+    min-height: 62px;
+    border-radius: 17px;
+  }
+
+  .toggle { display: inline-flex; }
+  .navigation {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    display: none;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #aa67e87a;
+    border-radius: 14px;
+    background: #170d2b;
+    box-shadow: 0 20px 35px #05030bb3;
+  }
+
+  .navigation[data-open="true"] { display: grid; gap: 3px; }
+  .navigation a { justify-content: start; padding-inline: 13px; border-radius: 9px; }
+  .navigation a[aria-current]::after { left: auto; bottom: auto; right: 12px; translate: 0; }
+  .wave { left: 1%; width: 86%; opacity: 0.63; }
+}
+
+@media (max-width: 375px) {
+  .bar { width: calc(100% - 24px); gap: 6px; }
+  .resume { padding-inline: 9px; font-size: 0.84rem; }
+  .actions { gap: 6px; }
+}

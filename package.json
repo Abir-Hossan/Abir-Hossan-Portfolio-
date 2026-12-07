@@ -32,6 +32,9 @@
   "overrides": {
     "next": {
       "postcss": "8.5.32"
+    },
+    "eslint": {
+      "cross-spawn": "7.1.1"
     }
   }
 }

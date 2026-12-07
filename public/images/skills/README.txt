@@ -1,1 +1,2 @@
-Optional transparent PNG technology logos. The interactive globe currently uses 3D geometry and text badges so it remains self-contained.
+brands.svg contains technology marks from Simple Icons (https://github.com/simple-icons/simple-icons).
+Skills also reuses existing marks in ../projects/salonbook-stack.svg.

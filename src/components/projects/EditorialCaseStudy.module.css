@@ -1,0 +1,257 @@
+.page {
+  color: var(--text);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: clamp(26px, 5vw, 58px) 0 24px;
+}
+
+.hero h1 {
+  margin: 5px 0 12px;
+  font-size: clamp(3.1rem, 8vw, 6.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+.hero h1 span {
+  color: #bd82ff;
+}
+
+.hero p {
+  max-width: 59ch;
+}
+
+.hero :global(.case-study-eyebrow) {
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.hero :global(.case-study-actions),
+.footer :global(.case-study-actions) {
+  margin-top: 0;
+}
+
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.imageLink {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  box-shadow: 0 14px 38px rgb(4 3 16 / 0.28);
+}
+
+.imageLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.imageLink:focus-visible,
+.source:focus-visible {
+  outline: 2px solid #dab4ff;
+  outline-offset: 4px;
+}
+
+.caption {
+  display: grid;
+  gap: 4px;
+  padding: 11px 2px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.caption strong {
+  color: var(--text);
+}
+
+.section,
+.footer {
+  margin-top: clamp(38px, 7vw, 82px);
+}
+
+.section h2,
+.footer h2 {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: clamp(1.65rem, 4vw, 2.55rem);
+  line-height: 1.13;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 74ch;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+}
+
+.gallery,
+.features,
+.implementation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+
+.panel,
+.workflow li {
+  min-width: 0;
+  padding: clamp(15px, 3vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: linear-gradient(150deg, rgb(104 59 167 / 0.16), var(--panel));
+}
+
+.panel h3,
+.workflow h3 {
+  margin: 0 0 7px;
+  font-size: 1rem;
+  letter-spacing: -0.018em;
+}
+
+.panel p,
+.workflow p,
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.note {
+  max-width: 75ch;
+  margin-top: 15px;
+  padding-left: 13px;
+  border-left: 2px solid #a67bdf;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #e0c7ff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.workflow li::marker {
+  color: #c79def;
+  font-weight: 750;
+}
+
+.workflow h3 {
+  display: inline-block;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: #e7d8f8;
+  font-size: 0.8125rem;
+}
+
+.stack svg {
+  flex: none;
+  color: #d1adff;
+}
+
+.footer {
+  padding: clamp(18px, 3.5vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 90% 0%, rgb(124 80 201 / 0.22), transparent 65%), var(--panel);
+}
+
+@media (min-width: 701px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+
+  .features,
+  .workflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 880px) {
+  .implementation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .workflow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .imageLink img {
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .imageLink:hover img {
+    transform: scale(1.025);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: case-study-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes case-study-enter {
+  from { opacity: 0.72; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}

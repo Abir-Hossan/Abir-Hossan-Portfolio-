@@ -1,120 +1,42 @@
-"use client";
-
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import {
-  Braces,
-  Code2,
-  Database,
-  GitBranch,
-  Github,
-  Globe2,
-  LockKeyhole,
-  Server,
-  Workflow,
-} from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
-
-type Skill = {
-  name: string;
-  mark?: string;
-  icon?: typeof Code2;
-  color: string;
-  description: string;
-};
-
-const categories = ["Frontend", "Backend / Database", "Tools"] as const;
-type Category = (typeof categories)[number];
-
-const skills: Record<Category, Skill[]> = {
-  Frontend: [
-    { name: "Next.js", mark: "N", color: "#f8fafc", description: "React framework" },
-    { name: "React.js", mark: "⚛", color: "#61dafb", description: "Component-based UI" },
-    { name: "JavaScript", mark: "JS", color: "#f7df1e", description: "Modern ES6+" },
-    { name: "TypeScript", mark: "TS", color: "#3178c6", description: "Typed JavaScript" },
-    { name: "Tailwind CSS", mark: "≈", color: "#38bdf8", description: "Utility-first styling" },
-    { name: "HTML5", mark: "5", color: "#e96228", description: "Semantic markup" },
-    { name: "CSS3", mark: "3", color: "#38a5e8", description: "Responsive styling" },
-    { name: "Responsive Design", icon: Globe2, color: "#67e8f9", description: "Mobile-first layouts" },
-  ],
-  "Backend / Database": [
-    { name: "Node.js", mark: "JS", color: "#83cd29", description: "JavaScript runtime" },
-    { name: "Express.js", icon: Server, color: "#e5e7eb", description: "Backend framework" },
-    { name: "REST API", icon: Braces, color: "#c4b5fd", description: "API development" },
-    { name: "MongoDB", icon: Database, color: "#47a248", description: "NoSQL database" },
-    { name: "PostgreSQL", mark: "PG", color: "#699eca", description: "Relational database" },
-    { name: "Drizzle ORM", icon: Workflow, color: "#c5f467", description: "TypeScript ORM" },
-    { name: "Better Auth", icon: LockKeyhole, color: "#e5e7eb", description: "Authentication" },
-  ],
-  Tools: [
-    { name: "Git", icon: GitBranch, color: "#f05032", description: "Version control" },
-    { name: "GitHub", icon: Github, color: "#f8fafc", description: "Code collaboration" },
-    { name: "Vercel", mark: "▲", color: "#f8fafc", description: "Deployment platform" },
-  ],
-};
+import CoreStack from "@/components/skills/CoreStack";
+import SkillsMotion from "@/components/skills/SkillsMotion";
+import TechnologyMark from "@/components/skills/TechnologyMark";
+import TechnologyTabs from "@/components/skills/TechnologyTabs";
+import styles from "@/components/skills/TechnologyShowcase.module.css";
+import { technologies, technologyCategories } from "@/data/skills";
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<Category>("Frontend");
-  const reduceMotion = useReducedMotion();
-  const activeSkills = skills[activeCategory];
-
   return (
-    <section id="skills" className="skills-section section-pad">
+    <section id="skills" className={`section-pad ${styles.showcase}`} aria-labelledby="skills-heading">
       <div className="section-shell">
-        <SectionHeading
-          eyebrow="MY SKILLS"
-          title="Technologies I Work With"
-          description="I work with modern technologies to build fast, scalable, and user-friendly web applications. Here are some of the core tools and frameworks I use to bring digital experiences to life."
-        />
+        <header className={styles.intro} data-skill-reveal>
+          <p className="eyebrow">My Technology Stack</p>
+          <h2 id="skills-heading">Technologies &amp; Tools <span>Behind My Work</span></h2>
+          <p>A curated collection of technologies, frameworks, and tools I use to build modern, scalable, and reliable web applications.</p>
+        </header>
 
-        <div className="reference-skills-tabs" role="tablist" aria-label="Skill categories">
-          {categories.map((category) => (
-            <button
-              className={`reference-skills-tab${activeCategory === category ? " is-active" : ""}`}
-              key={category}
-              type="button"
-              role="tab"
-              id={`skills-tab-${categories.indexOf(category)}`}
-              aria-selected={activeCategory === category}
-              aria-controls="skills-panel"
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+        <SkillsMotion><CoreStack /></SkillsMotion>
 
-        <motion.ul
-          id="skills-panel"
-          className="skills-tile-grid reference-skills-grid"
-          role="tabpanel"
-          aria-labelledby={`skills-tab-${categories.indexOf(activeCategory)}`}
-          key={activeCategory}
-          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: "easeOut" }}
-        >
-          {activeSkills.map(({ name, mark, icon: Icon, color, description }, index) => (
-            <motion.li
-              className="skills-tile reference-skill-card"
-              key={name}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: reduceMotion ? 0 : index * 0.035 }}
-            >
-              <span className="skills-tile-icon reference-skill-mark" style={{ color }} aria-hidden="true">
-                {Icon ? <Icon size={31} strokeWidth={1.8} /> : mark}
-              </span>
-              <span className="reference-skill-name">{name}</span>
-              <span className="reference-skill-description">{description}</span>
-            </motion.li>
-          ))}
-        </motion.ul>
-        <div className="reference-skills-footnote">
-          <span className="reference-skills-live-dot" aria-hidden="true" />
-          <span>{activeSkills.length} technologies &amp; capabilities</span>
-          <span className="reference-skills-footnote-right">Explore by category</span>
-        </div>
+        <TechnologyTabs />
+
+        <section className={styles.toolkit} aria-labelledby="skills-toolkit" data-skill-reveal>
+          <h3 id="skills-toolkit">The Complete Toolkit</h3>
+          <div className={styles.toolkitGroups}>
+            {technologyCategories.map(({ id, shortLabel, featured, additional = [] }) => (
+              <div key={id} className={styles.toolkitGroup}>
+                <h4>{shortLabel}</h4>
+                <ul role="list">
+                  {[...featured, ...additional].map((technology) => (
+                    <li key={technology}>
+                      <TechnologyMark id={technology} size={15} />
+                      {technologies[technology].name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </section>
   );

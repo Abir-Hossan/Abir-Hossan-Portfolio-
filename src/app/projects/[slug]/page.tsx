@@ -8,19 +8,6 @@ const caseDetails: Record<string, {
   overview: string; challenge: string; approach: string; implementation: string;
   features: { title: string; description: string }[]; outcomes: string[];
 }> = {
-  studiospace: {
-    overview: "A marketplace concept that connects creators who need production-ready spaces with hosts who manage studios, stages, and creative venues.",
-    challenge: "Finding a suitable creative space can involve comparing scattered listings, production facilities, availability, and pricing. Hosts also need a clear workflow for maintaining listings and handling incoming requests.",
-    approach: "StudioSpace brings discovery, detailed studio information, and booking requests into one experience. Creators can review a space before requesting a booking, while hosts can manage listings and follow booking activity from a dedicated workspace.",
-    implementation: "The frontend is built with Next.js and TypeScript and connects to an Express REST API backed by MongoDB. The booking flow records a price snapshot with each request, helping preserve the quoted amount even if a listing rate changes later.",
-    features: [
-      { title: "Studio discovery", description: "Explore creative spaces and review listing information in a consistent marketplace experience." },
-      { title: "Detailed listings", description: "Bring galleries, production specifications, amenities, and pricing together on the studio page." },
-      { title: "Booking requests", description: "Let creators submit booking requests with the quoted price recorded for that request." },
-      { title: "Host workspace", description: "Give hosts a central dashboard for listings, booking activity, and request management." },
-    ],
-    outcomes: ["Creator-facing marketplace flow", "Host dashboard and listing management", "REST API backed by MongoDB", "Booking request price snapshot"],
-  },
   bazardor: {
     overview: "A market-price comparison platform designed to make everyday product prices easier to browse and compare.",
     challenge: "When product prices are spread across different sources, it becomes harder to understand current market differences. BazarDor focuses on presenting product prices in a clear, comparable format.",
@@ -50,7 +37,7 @@ const caseDetails: Record<string, {
 };
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.id }));
+  return Object.keys(caseDetails).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -69,19 +56,20 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
   const details = caseDetails[slug];
   if (!project || !details) notFound();
 
-  const gallery = project.id === "studiospace"
-    ? [
-        { src: "/images/projects/studiospace.webp", alt: "StudioSpace studio listing and booking details page", label: "Studio details and booking flow", width: 1920, height: 4039 },
-        { src: "/images/projects/studiospace-dashboard.webp", alt: "StudioSpace host dashboard with booking and listing management", label: "Host dashboard", width: 1440, height: 1825 },
-      ]
-    : [
-        { src: project.image, alt: `${project.title} application interface`, label: `${project.title} application preview`, width: project.id === "fitlog" ? 1280 : 1280, height: project.id === "fitlog" ? 719 : 720 },
-      ];
+  const gallery = [{
+    src: project.image,
+    alt: `${project.title} application interface`,
+    label: `${project.title} application preview`,
+    width: 1280,
+    height: project.id === "fitlog" ? 719 : 720,
+  }];
 
   return (
     <main className="case-study-page">
-      <div className="case-study-glow case-study-glow-one" />
-      <div className="case-study-glow case-study-glow-two" />
+      <div className="case-study-lighting" aria-hidden="true">
+        <div className="case-study-glow case-study-glow-one" />
+        <div className="case-study-glow case-study-glow-two" />
+      </div>
       <article className="case-study-container">
         <nav className="case-study-topbar" aria-label="Project navigation">
           <Link href="/#projects" className="case-study-back"><ArrowLeft size={15} /> <span>Back to Featured Projects</span></Link>
