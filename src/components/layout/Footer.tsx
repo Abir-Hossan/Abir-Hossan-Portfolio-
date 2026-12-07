@@ -20,12 +20,9 @@ export default function Footer() {
             <div className={styles.identityHeader}>
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcSet="/images/identity/abir-hossan-signature-still.svg" />
-                <Image src="/images/identity/abir-hossan-signature.svg" width={1000} height={383} alt="" unoptimized />
+                <Image src="/images/identity/abir-hossan-signature.svg" width={1000} height={383} alt={site.name} unoptimized />
               </picture>
-              <div>
-                <p><strong>{site.name}</strong></p>
-                <p>{site.role}</p>
-              </div>
+              <p>Full Stack Developer</p>
             </div>
             <p>Building modern, scalable, and user-centric web applications.</p>
           </div>

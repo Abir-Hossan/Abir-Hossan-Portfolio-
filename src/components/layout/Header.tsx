@@ -21,6 +21,7 @@ export default function Header() {
 
     function updateActiveSection() {
       frame = undefined;
+      header.current?.toggleAttribute("data-scrolled", window.scrollY > 12);
       const threshold = (header.current?.getBoundingClientRect().bottom ?? 0) + 34;
       const root = document.documentElement;
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2;
@@ -54,7 +55,7 @@ export default function Header() {
   useEffect(() => {
     if (!menuOpen) return;
 
-    const desktop = window.matchMedia("(min-width: 801px)");
+    const desktop = window.matchMedia("(min-width: 961px)");
     function handleEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setMenuOpen(false);
@@ -91,23 +92,23 @@ export default function Header() {
   return (
     <header className={styles.header} ref={header}>
       <div className={styles.bar}>
-        <div className={styles.lighting} aria-hidden="true">
-          <svg className={styles.wave} viewBox="0 0 580 104" preserveAspectRatio="none" focusable="false">
-            <defs>
-              <linearGradient id="header-wave-glow">
-                <stop stopColor="#6922c3" stopOpacity="0" />
-                <stop offset=".43" stopColor="#a339fb" stopOpacity=".58" />
-                <stop offset=".68" stopColor="#7a24e0" stopOpacity=".43" />
-                <stop offset="1" stopColor="#4f199c" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M0 15C151-42 203-5 284 51C365 107 434 110 580 65C433 139 331 118 258 67C173 8 133-11 0 24Z" fill="url(#header-wave-glow)" />
-            <path d="M0 15C151-42 203-5 284 51C365 107 434 110 580 65" fill="none" stroke="url(#header-wave-glow)" strokeWidth="2" />
-          </svg>
-        </div>
         <a className={styles.brand} href="#home" aria-label="Abir Hossan home" onClick={handleNavigation}>
-          <Image src="/images/identity/abir-hossan-signature.svg" alt="" width={1000} height={383} unoptimized priority />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/images/identity/abir-hossan-signature-still.svg" />
+            <Image src="/images/identity/abir-hossan-signature.svg" alt="" width={1000} height={383} unoptimized priority />
+          </picture>
         </a>
+        <button
+          ref={toggle}
+          className={styles.toggle}
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((current) => !current)}
+        >
+          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
 
         <nav
           id="primary-navigation"
@@ -115,38 +116,33 @@ export default function Header() {
           data-open={menuOpen}
           aria-label="Main navigation"
         >
-          {navigation.map((item) => (
-            <a
-              key={item.href}
-              aria-current={activeSection === item.href ? "location" : undefined}
-              href={item.href}
-              onClick={handleNavigation}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className={styles.actions}>
+          <ul className={styles.links} role="list">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <a
+                  aria-current={activeSection === item.href ? "location" : undefined}
+                  href={item.href}
+                  onClick={handleNavigation}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <a
             className={styles.resume}
             href={site.resumePath}
             download="Abir_Hossan_Resume.pdf"
+            onClick={() => {
+              if (menuOpen) {
+                setMenuOpen(false);
+                toggle.current?.focus({ preventScroll: true });
+              }
+            }}
           >
             <ArrowDownToLine size={17} aria-hidden="true" /> <span>Resume</span>
           </a>
-          <button
-            ref={toggle}
-            className={styles.toggle}
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-            onClick={() => setMenuOpen((current) => !current)}
-          >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
-        </div>
+        </nav>
       </div>
     </header>
   );

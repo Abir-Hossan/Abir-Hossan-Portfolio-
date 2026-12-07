@@ -26,33 +26,61 @@ export const technologies = {
   git: { name: "Git", description: "Track code changes and manage branches during development.", color: "#ff8b73", mark: "git" },
   github: { name: "GitHub", description: "Host source repositories and review project history.", color: "#f7eeff", mark: "github" },
   vercel: { name: "Vercel", description: "Deploy Next.js apps and manage their environments.", color: "#f8f5ff", mark: "vercel" },
+  docker: { name: "Docker", description: "Package applications and dependencies in containers.", color: "#35baf4", mark: "docker" },
+  postman: { name: "Postman", description: "Send API requests and inspect responses during development.", color: "#ff835d", mark: "postman" },
+  vscode: { name: "VS Code", description: "Edit, run, and debug application code.", color: "#55b8fc", mark: "visualstudiocode" },
 } satisfies Record<string, Technology>;
 
 export type TechnologyId = keyof typeof technologies;
 
-type TechnologyCategory = {
-  id: string;
-  label: string;
-  shortLabel: string;
-  featured: readonly TechnologyId[];
-  additional?: readonly TechnologyId[];
-};
+export const technologyGroups = {
+  frontend: {
+    tab: "Frontend",
+    heading: "Frontend Development",
+    description: "Building modern, responsive and accessible UIs.",
+    badges: ["next", "react", "typescript", "javascript", "tailwind", "html", "css"],
+    extra: [],
+  },
+  backend: {
+    tab: "Backend / Database",
+    heading: "Backend & Database",
+    description: "Developing secure APIs and managing data efficiently.",
+    badges: ["node", "express", "mongo", "postgres", "drizzle", "mongoose"],
+    extra: ["betterAuth", "rest", "google", "jwt"],
+  },
+  tools: {
+    tab: "Tools & Workflow",
+    heading: "Tools & Workflow",
+    description: "Development, testing, version control and collaboration.",
+    badges: ["git", "github", "docker", "postman", "vercel", "vscode"],
+    extra: [],
+  },
+  deployment: {
+    tab: "DevOps & Deployment",
+    heading: "DevOps & Deployment",
+    description: "Containerization, version control, and application deployment.",
+    badges: ["docker", "vercel", "github"],
+    extra: [],
+  },
+} as const satisfies Record<string, {
+  tab: string;
+  heading: string;
+  description: string;
+  badges: readonly TechnologyId[];
+  extra: readonly TechnologyId[];
+}>;
 
-export const technologyCategories: readonly TechnologyCategory[] = [
-  { id: "frontend", label: "Frontend Development", shortLabel: "Frontend", featured: ["next", "react", "typescript", "tailwind"], additional: ["javascript", "html", "css"] },
-  { id: "backend", label: "Backend Development", shortLabel: "Backend", featured: ["node", "express", "rest"] },
-  { id: "data", label: "Database & ORM", shortLabel: "Database & ORM", featured: ["mongo", "postgres", "drizzle", "mongoose"] },
-  { id: "auth", label: "Authentication & Security", shortLabel: "Authentication", featured: ["betterAuth", "google", "jwt"] },
-  { id: "tools", label: "Tools & Workflow", shortLabel: "Tools & Workflow", featured: ["git", "github", "vercel"] },
-];
+export const completeStack = [
+  "next", "react", "typescript", "javascript", "tailwind", "html", "css", "node",
+  "express", "mongo", "postgres", "drizzle", "mongoose", "betterAuth", "docker", "vercel",
+] as const satisfies readonly TechnologyId[];
 
 export const coreStack = [
-  { id: "next", x: 22, y: 22 },
-  { id: "react", x: 9, y: 45 },
-  { id: "typescript", x: 15, y: 72 },
-  { id: "tailwind", x: 32, y: 86 },
-  { id: "node", x: 78, y: 22 },
-  { id: "express", x: 91, y: 45 },
-  { id: "mongo", x: 85, y: 72 },
-  { id: "postgres", x: 68, y: 86 },
+  { id: "next", x: 31, y: 15 },
+  { id: "react", x: 75, y: 19 },
+  { id: "javascript", x: 53, y: 8 },
+  { id: "typescript", x: 87, y: 48 },
+  { id: "node", x: 74, y: 75 },
+  { id: "mongo", x: 11, y: 45 },
+  { id: "postgres", x: 25, y: 75 },
 ] as const satisfies readonly { id: TechnologyId; x: number; y: number }[];

@@ -6,7 +6,7 @@ test("home page exposes the current portfolio sections", async ({ page }) => {
   for (const id of ["home", "about", "projects", "skills", "contact"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
-  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("list").getByRole("link")).toHaveCount(5);
   await expect(page.getByText("MY JOURNEY")).toHaveCount(0);
 });
 
@@ -17,12 +17,13 @@ test("mobile navigation opens and closes after selecting a section", async ({ pa
   await toggle.click();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   await expect(navigation).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Resume" })).toBeVisible();
   await navigation.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
   await expect(navigation).toBeHidden();
   await expect(page.locator("#projects")).toBeFocused();
-  await expect(page.getByRole("link", { name: "Resume" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Resume" })).toBeHidden();
 });
 
 test("mobile keyboard navigation closes on Escape and restores focus", async ({ page }) => {
@@ -44,9 +45,9 @@ test("signature, resume and section anchors remain available across layouts", as
     await page.goto(`/?viewport=${width}#skills`);
     const header = page.getByRole("banner");
     await expect(header.getByRole("link", { name: "Abir Hossan home" })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Resume" })).toHaveAttribute("download", "Abir_Hossan_Resume.pdf");
     await expect(header.locator('nav a[href="#skills"]')).toHaveAttribute("aria-current", "location");
-    if (width <= 800) await header.getByRole("button", { name: "Open menu" }).click();
+    if (width <= 960) await header.getByRole("button", { name: "Open menu" }).click();
+    await expect(header.getByRole("link", { name: "Resume" })).toHaveAttribute("download", "Abir_Hossan_Resume.pdf");
     const overflowing = await page.locator("main [id]:is(#home, #about, #projects, #skills, #contact), header, body > footer")
       .evaluateAll((sections) => sections.filter((section) => {
         const bounds = section.getBoundingClientRect();
@@ -54,6 +55,36 @@ test("signature, resume and section anchors remain available across layouts", as
       }).map((section) => section.id || section.tagName));
     expect(overflowing).toEqual([]);
   }
+});
+
+test("navbar stays translucent on scroll and serves the updated resume on desktop and mobile", async ({ page }) => {
+  const issues: string[] = [];
+  page.on("pageerror", (error) => issues.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "warning" || message.type() === "error") issues.push(message.text());
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/?resumeViewport=${width}`);
+    const header = page.getByRole("banner");
+    const before = await header.evaluate((element) => getComputedStyle(element).backgroundColor);
+    expect(before).toBe("rgba(12, 8, 31, 0.54)");
+    expect(await header.evaluate((element) => getComputedStyle(element).backdropFilter)).toBe("blur(16px)");
+    await page.getByRole("link", { name: "Get in touch" }).click();
+    await expect(header).toHaveAttribute("data-scrolled", "");
+    await expect.poll(() => header.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgba(12, 8, 31, 0.72)");
+    if (width < 961) await header.getByRole("button", { name: "Open menu" }).click();
+    const resume = header.getByRole("link", { name: "Resume" });
+    await expect(resume).toHaveAttribute("href", "/resume/Abir_Hossan_Resume.pdf");
+    expect(await resume.evaluate(async (link: HTMLAnchorElement) => {
+      const response = await fetch(link.href);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      return { pdf: new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-", length: bytes.length };
+    })).toEqual({ pdf: true, length: 106422 });
+    const [download] = await Promise.all([page.waitForEvent("download"), resume.click()]);
+    expect(download.suggestedFilename()).toBe("Abir_Hossan_Resume.pdf");
+  }
+  expect(issues).toEqual([]);
 });
 
 test("existing project case studies still render", async ({ page }) => {

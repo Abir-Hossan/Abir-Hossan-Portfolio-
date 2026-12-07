@@ -55,6 +55,12 @@ test("contact and footer fit the reference widths with reduced motion", async ({
     const signature = footer.locator("picture img");
     await signature.scrollIntoViewIfNeeded();
     await expect.poll(() => signature.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain("signature-still.svg");
+    const identity = footer.locator("picture").locator("..");
+    const role = identity.getByText("Full Stack Developer", { exact: true });
+    await expect(role).toBeVisible();
+    await expect(identity.getByText("Abir Hossan", { exact: true })).toHaveCount(0);
+    const [logoBox, roleBox] = await Promise.all([signature.boundingBox(), role.boundingBox()]);
+    expect(logoBox && roleBox && roleBox.y >= logoBox.y + logoBox.height).toBe(true);
     const form = contact.getByRole("form");
     expect(await form.evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
     await expect(footer.getByText("Available for new opportunities")).toBeVisible();
